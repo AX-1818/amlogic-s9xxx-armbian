@@ -1,0 +1,26 @@
+# NSY-G68-Plus (rk3568) network configuration.
+# Synced from the proven nsy-g16-plus recipe (fork commit d509ea1d): the base
+# rootfs ships an EMPTY /etc/network/interfaces with ifupdown enabled, so all
+# ports stay down (no DHCP) on first boot. The board cmdline sets
+# net.ifnames=0 (armbianEnv.txt extraboardargs), so ports enumerate as eth0..ethN.
+# Reference: fnOS 1.1.31 nsy-g68-plus board.json declares dual GbE (LAN/WAN).
+
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+
+auto eth1
+iface eth1 inet dhcp
+
+auto eth2
+iface eth2 inet dhcp
+
+auto eth3
+iface eth3 inet dhcp
+
+auto eth4
+iface eth4 inet dhcp
